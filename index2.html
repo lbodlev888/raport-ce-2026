@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raport Anual — Satisfacția Elevilor</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style type="text/tailwindcss">
+    @theme {
+      --color-ink: #0f172a;
+      --color-parchment: #faf8f4;
+      --color-gold: #b8912a;
+      --color-gold-light: #e8c96a;
+      --color-muted: #64748b;
+      --font-display: "Playfair Display", Georgia, serif;
+      --font-body: "DM Sans", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--color-parchment);
+      color: var(--color-ink);
+    }
+
+    .font-display { font-family: var(--font-display); }
+
+    /* Hero grain overlay */
+    .hero-grain::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* Animate in */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s ease forwards; opacity: 0; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.25s; }
+    .delay-3 { animation-delay: 0.4s; }
+    .delay-4 { animation-delay: 0.55s; }
+    .delay-5 { animation-delay: 0.7s; }
+
+    /* Chart card hover */
+    .chart-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .chart-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(15,23,42,0.12);
+    }
+
+    /* Divider rule */
+    .rule {
+      border: none;
+      border-top: 1px solid rgba(15,23,42,0.12);
+    }
+
+    /* Gold accent line */
+    .gold-bar {
+      display: block;
+      width: 48px;
+      height: 3px;
+      background: var(--color-gold);
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       HERO / COVER
+  ═══════════════════════════════════════ -->
+  <section class="hero-grain relative min-h-screen bg-[#0f172a] flex flex-col justify-between overflow-hidden">
+
+    <!-- Decorative geometric elements -->
+    <div class="absolute top-0 right-0 w-[520px] h-[520px] rounded-full opacity-[0.06]"
+         style="background: radial-gradient(circle, #b8912a 0%, transparent 70%); transform: translate(30%, -30%);"></div>
+    <div class="absolute bottom-0 left-0 w-[380px] h-[380px] rounded-full opacity-[0.04]"
+         style="background: radial-gradient(circle, #60a5fa 0%, transparent 70%); transform: translate(-40%, 40%);"></div>
+
+    <!-- Top bar -->
+    <div class="relative z-10 flex items-center justify-between px-12 pt-10">
+      <span class="text-[#e8c96a] text-xs font-body tracking-[0.25em] uppercase font-medium">
+        IP Colegiul „Iulia Hasdeu" din Cahul
+      </span>
+      <span class="text-slate-500 text-xs tracking-widest font-body">
+        Anul de studii 2025–2026
+      </span>
+    </div>
+
+    <!-- Main title block -->
+    <div class="relative z-10 flex flex-col items-center justify-center flex-1 text-center px-8 py-16">
+
+      <!-- Eyebrow -->
+      <p class="fade-up delay-1 text-[#b8912a] text-xs tracking-[0.3em] uppercase font-medium mb-6 font-body">
+        Consiliul Elevilor · Chestionar Anonim
+      </p>
+
+      <!-- Giant title -->
+      <h1 class="fade-up delay-2 font-display font-black text-white leading-none tracking-tight"
+          style="font-size: clamp(3.5rem, 10vw, 9rem);">
+        RAPORT
+        <br>
+        <span style="color: #b8912a;">ANUAL</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="fade-up delay-3 font-display italic text-slate-300 mt-6 max-w-xl leading-relaxed"
+         style="font-size: clamp(1rem, 2vw, 1.35rem);">
+        Sondaj privind satisfacția elevilor<br>față de mediul educațional
+      </p>
+
+      <!-- Gold rule -->
+      <span class="fade-up delay-4 gold-bar mx-auto mt-10"></span>
+
+      <!-- Stat pill -->
+      <div class="fade-up delay-5 mt-10 inline-flex items-center gap-3 bg-white/5 border border-white/10 rounded-full px-6 py-3 backdrop-blur-sm">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-slate-300 text-sm font-body">190 de răspunsuri înregistrate</span>
+      </div>
+    </div>
+
+    <!-- Bottom scroll indicator -->
+    <div class="relative z-10 flex flex-col items-center gap-2 pb-10 text-slate-500">
+      <span class="text-[10px] tracking-[0.2em] uppercase font-body">Derulați în jos</span>
+      <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       CONTEXT / ABOUT
+  ═══════════════════════════════════════ -->
+  <section class="max-w-5xl mx-auto px-8 py-24">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+
+      <!-- Left: Intro text -->
+      <div>
+        <span class="gold-bar mb-6"></span>
+        <h2 class="font-display font-bold text-3xl text-[#0f172a] leading-tight mb-5">
+          Despre acest raport
+        </h2>
+        <p class="text-[#64748b] leading-relaxed text-[0.95rem] mb-4">
+          Raportul de față sintetizează rezultatele a <strong class="text-[#0f172a] font-semibold">două chestionare anonime</strong>
+          administrate elevilor colegiului, cu scopul de a evalua gradul de satisfacție față de
+          mediul educațional și de a identifica direcții concrete de îmbunătățire.
+        </p>
+        <p class="text-[#64748b] leading-relaxed text-[0.95rem]">
+          Toate răspunsurile au fost colectate anonim. Datele sunt prezentate exclusiv în scop
+          analitic și nu pot fi atribuite niciunui elev în parte.
+        </p>
+      </div>
+
+      <!-- Right: Two questionnaire cards -->
+      <div class="flex flex-col gap-5">
+
+        <div class="border border-[#e2ddd5] rounded-2xl p-6 bg-white shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-8 h-8 rounded-full bg-[#b8912a]/10 flex items-center justify-center text-[#b8912a] font-display font-bold text-sm">I</div>
+            <span class="text-xs tracking-widest uppercase text-[#b8912a] font-medium">Chestionar 1 — Experiența elevului</span>
+          </div>
+          <p class="text-[#334155] text-sm leading-relaxed">
+            Consiliul Elevilor dorește să afle cum percepi experiența ta de elev și ce ar putea fi
+            îmbunătățit în colegiu. Chestionarul este anonim, iar răspunsurile vor fi folosite
+            exclusiv pentru îmbunătățirea mediului educațional.
+          </p>
+        </div>
+
+        <div class="border border-[#e2ddd5] rounded-2xl p-6 bg-white shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-8 h-8 rounded-full bg-[#0f172a]/8 flex items-center justify-center text-[#0f172a] font-display font-bold text-sm">II</div>
+            <span class="text-xs tracking-widest uppercase text-[#64748b] font-medium">Chestionar 2 — Percepția școlii</span>
+          </div>
+          <p class="text-[#334155] text-sm leading-relaxed">
+            Acest chestionar este anonim și ne ajută să înțelegem cum percepeți școala și ce idei
+            aveți pentru a o face mai prietenoasă și mai atractivă. Nu există răspunsuri corecte
+            sau greșite.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule max-w-5xl mx-auto" />
+
+  <!-- ═══════════════════════════════════════
+       CHARTS SECTION
+  ═══════════════════════════════════════ -->
+  <section class="max-w-5xl mx-auto px-8 py-20">
+
+    <!-- Section header -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+      <div>
+        <span class="gold-bar mb-4"></span>
+        <h2 class="font-display font-bold text-3xl text-[#0f172a]">Rezultatele chestionarelor</h2>
+        <p class="text-[#64748b] mt-2 text-sm">Distribuția răspunsurilor per întrebare</p>
+      </div>
+      <div id="chart-count-badge"
+           class="inline-flex items-center gap-2 bg-[#0f172a] text-white text-xs rounded-full px-4 py-2 font-body self-start sm:self-auto">
+        <span id="chart-count">–</span> grafice
+      </div>
+    </div>
+
+    <!-- Chart grid (populated by JS) -->
+    <div id="charts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Fallback if no images found -->
+      <p id="no-charts-msg" class="text-[#94a3b8] text-sm col-span-2 text-center py-12 hidden">
+        Nicio imagine găsită. Asigurați-vă că folderul <code class="bg-slate-100 px-1 rounded">images/</code>
+        conține fișiere de tip <code class="bg-slate-100 px-1 rounded">{index}.png</code>.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer class="bg-[#0f172a] text-slate-400 py-12 mt-16">
+    <div class="max-w-5xl mx-auto px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-body tracking-wide">
+      <span>IP Colegiul „Iulia Hasdeu" din Cahul · Consiliul Elevilor</span>
+      <span class="text-slate-600">Raport Anual 2025–2026</span>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════
+       LIGHTBOX OVERLAY
+  ═══════════════════════════════════════ -->
+  <div id="lightbox"
+       class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-6"
+       onclick="closeLightbox()">
+    <button onclick="closeLightbox()" class="absolute top-5 right-6 text-white/60 hover:text-white text-3xl leading-none">&times;</button>
+    <img id="lightbox-img" src="" alt=""
+         class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain"
+         onclick="event.stopPropagation()" />
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════ -->
+  <script>
+    // ─── CONFIG ────────────────────────────────────────────
+    // Schimbați această valoare cu numărul real de imagini din folderul images/
+    const IMAGE_COUNT = 5;
+
+    // Folderul unde se află imaginile (relativ față de acest fișier HTML)
+    const IMAGES_FOLDER = 'images';
+    // ───────────────────────────────────────────────────────
+
+    const grid = document.getElementById('charts-grid');
+    const countEl = document.getElementById('chart-count');
+    const noMsg = document.getElementById('no-charts-msg');
+
+    if (IMAGE_COUNT <= 0) {
+      noMsg.classList.remove('hidden');
+      countEl.textContent = '0';
+    } else {
+      countEl.textContent = IMAGE_COUNT;
+
+      for (let i = 0; i < IMAGE_COUNT; i++) {
+        const src = `${IMAGES_FOLDER}/${i}.png`;
+
+        const card = document.createElement('div');
+        card.className = 'chart-card bg-white rounded-2xl shadow-sm border border-[#e2ddd5] overflow-hidden cursor-zoom-in';
+        card.innerHTML = `
+          <div class="px-5 pt-5 pb-3 flex items-center justify-between">
+            <span class="text-[10px] tracking-[0.2em] uppercase text-[#b8912a] font-medium font-body">
+              Întrebarea ${i + 1}
+            </span>
+            <span class="text-[10px] text-slate-300">↗ mărire</span>
+          </div>
+          <div class="px-4 pb-5">
+            <img
+              src="${src}"
+              alt="Grafic întrebarea ${i + 1}"
+              class="w-full h-auto rounded-lg object-contain"
+              loading="lazy"
+              onerror="this.closest('.chart-card').style.display='none'"
+              onclick="openLightbox('${src}')"
+            />
+          </div>
+        `;
+        grid.appendChild(card);
+      }
+    }
+
+    // Lightbox
+    function openLightbox(src) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+      document.getElementById('lightbox-img').src = '';
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>

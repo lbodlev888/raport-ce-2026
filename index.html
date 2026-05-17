@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raport Anual — Satisfacția Elevilor</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style type="text/tailwindcss">
+    @theme {
+      --color-ink: #0f172a;
+      --color-parchment: #faf8f4;
+      --color-gold: #b8912a;
+      --color-gold-light: #e8c96a;
+      --color-muted: #64748b;
+      --font-display: "Playfair Display", Georgia, serif;
+      --font-body: "DM Sans", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--color-parchment);
+      color: var(--color-ink);
+    }
+
+    .font-display { font-family: var(--font-display); }
+
+    .hero-grain::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s ease forwards; opacity: 0; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.25s; }
+    .delay-3 { animation-delay: 0.4s; }
+    .delay-4 { animation-delay: 0.55s; }
+    .delay-5 { animation-delay: 0.7s; }
+
+    .rule {
+      border: none;
+      border-top: 1px solid rgba(15,23,42,0.1);
+    }
+
+    .gold-bar {
+      display: block;
+      width: 48px;
+      height: 3px;
+      background: var(--color-gold);
+      border-radius: 2px;
+    }
+
+    .nav-btn {
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-btn:hover { background: #0f172a; color: #fff; transform: scale(1.07); }
+    .nav-btn:active { transform: scale(0.96); }
+
+    .dot { transition: background 0.25s, width 0.25s; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero-grain relative min-h-screen bg-[#0f172a] flex flex-col justify-between overflow-hidden">
+    <div class="absolute top-0 right-0 w-[520px] h-[520px] rounded-full opacity-[0.06]"
+         style="background: radial-gradient(circle, #b8912a 0%, transparent 70%); transform: translate(30%, -30%);"></div>
+    <div class="absolute bottom-0 left-0 w-[380px] h-[380px] rounded-full opacity-[0.04]"
+         style="background: radial-gradient(circle, #60a5fa 0%, transparent 70%); transform: translate(-40%, 40%);"></div>
+
+    <div class="relative z-10 flex items-center justify-between px-12 pt-10">
+      <span class="text-[#e8c96a] text-xs font-body tracking-[0.25em] uppercase font-medium">
+        IP Colegiul „Iulia Hasdeu" din Cahul
+      </span>
+      <span class="text-slate-500 text-xs tracking-widest font-body">Anul de studii 2025–2026</span>
+    </div>
+
+    <div class="relative z-10 flex flex-col items-center justify-center flex-1 text-center px-8 py-16">
+      <p class="fade-up delay-1 text-[#b8912a] text-xs tracking-[0.3em] uppercase font-medium mb-6 font-body">
+        Consiliul Elevilor · Chestionar Anonim
+      </p>
+      <h1 class="fade-up delay-2 font-display font-black text-white leading-none tracking-tight"
+          style="font-size: clamp(3.5rem, 10vw, 9rem);">
+        RAPORT<br><span style="color:#b8912a;">ANUAL</span>
+      </h1>
+      <p class="fade-up delay-3 font-display italic text-slate-300 mt-6 max-w-xl leading-relaxed"
+         style="font-size: clamp(1rem, 2vw, 1.35rem);">
+        Sondaj privind satisfacția elevilor<br>față de mediul educațional
+      </p>
+      <span class="fade-up delay-4 gold-bar mx-auto mt-10"></span>
+      
+    </div>
+
+    <div class="relative z-10 flex flex-col items-center gap-2 pb-10 text-slate-500">
+      <span class="text-[10px] tracking-[0.2em] uppercase font-body">Derulați în jos</span>
+      <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ═══ ABOUT ═══ -->
+  <section class="max-w-5xl mx-auto px-8 py-24">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+      <div>
+        <span class="gold-bar mb-6"></span>
+        <h2 class="font-display font-bold text-3xl text-[#0f172a] leading-tight mb-5">
+          Despre acest raport
+        </h2>
+        <p class="text-[#64748b] leading-relaxed text-[0.95rem] mb-4">
+          Raportul de față sintetizează rezultatele a <strong class="text-[#0f172a] font-semibold">două chestionare anonime</strong>
+          administrate elevilor colegiului, cu scopul de a evalua gradul de satisfacție față de
+          mediul educațional și de a identifica direcții concrete de îmbunătățire.
+        </p>
+        <p class="text-[#64748b] leading-relaxed text-[0.95rem]">
+          Toate răspunsurile au fost colectate anonim. Datele sunt prezentate exclusiv în scop
+          analitic și nu pot fi atribuite niciunui elev în parte.
+        </p>
+      </div>
+      <div class="flex flex-col gap-5">
+        <div class="border border-[#e2ddd5] rounded-2xl p-6 bg-white shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-8 h-8 rounded-full bg-[#b8912a]/10 flex items-center justify-center text-[#b8912a] font-display font-bold text-sm">I</div>
+            <span class="text-xs tracking-widest uppercase text-[#b8912a] font-medium">Chestionar 1 — Gradul de satisfacție</span>
+          </div>
+          <p class="text-[#334155] text-sm leading-relaxed">
+            Consiliul Elevilor dorește să afle cum percepi experiența ta de elev și ce ar putea fi
+            îmbunătățit în colegiu. Chestionarul este anonim, iar răspunsurile vor fi folosite
+            exclusiv pentru îmbunătățirea mediului educațional.
+          </p>
+        </div>
+        <div class="border border-[#e2ddd5] rounded-2xl p-6 bg-white shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-8 h-8 rounded-full bg-[#0f172a]/8 flex items-center justify-center text-[#0f172a] font-display font-bold text-sm">II</div>
+            <span class="text-xs tracking-widest uppercase text-[#64748b] font-medium">Chestionar 2 — Percepția școlii</span>
+          </div>
+          <p class="text-[#334155] text-sm leading-relaxed">
+            Acest chestionar este anonim și ne ajută să înțelegem cum percepeți școala și ce idei
+            aveți pentru a o face mai prietenoasă și mai atractivă. Nu există răspunsuri corecte
+            sau greșite.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule max-w-5xl mx-auto" />
+
+  <!-- ═══ QUIZ 1 CAROUSEL ═══ -->
+  <section class="max-w-5xl mx-auto px-8 py-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+      <div>
+        <span class="gold-bar mb-4"></span>
+        <p class="text-xs tracking-[0.25em] uppercase text-[#b8912a] font-medium mb-2">Chestionar I</p>
+        <h2 class="font-display font-bold text-3xl text-[#0f172a]">Gradul de satisfacție</h2>
+        <p class="text-[#64748b] mt-2 text-sm">Distribuția răspunsurilor per întrebare</p>
+      </div>
+      <div id="q1-counter" class="text-sm text-[#94a3b8] self-start sm:self-auto tabular-nums"></div>
+    </div>
+    <div id="carousel-q1" class="relative"></div>
+  </section>
+
+  <!-- ═══ SEPARATOR ═══ -->
+  <div class="relative py-4">
+    <hr class="rule max-w-5xl mx-auto" />
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+      <div class="bg-[#0f172a] text-[#e8c96a] text-[10px] tracking-[0.25em] uppercase font-medium px-6 py-2 rounded-full font-body">
+        Chestionar II
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ QUIZ 2 CAROUSEL ═══ -->
+  <section class="max-w-5xl mx-auto px-8 py-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+      <div>
+        <span class="gold-bar mb-4" style="background:#64748b;"></span>
+        <p class="text-xs tracking-[0.25em] uppercase text-[#64748b] font-medium mb-2">Chestionar II</p>
+        <h2 class="font-display font-bold text-3xl text-[#0f172a]">Percepția școlii</h2>
+        <p class="text-[#64748b] mt-2 text-sm">Distribuția răspunsurilor per întrebare</p>
+      </div>
+      <div id="q2-counter" class="text-sm text-[#94a3b8] self-start sm:self-auto tabular-nums"></div>
+    </div>
+    <div id="carousel-q2" class="relative"></div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="bg-[#0f172a] text-slate-400 py-12 mt-8">
+    <div class="max-w-5xl mx-auto px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-body tracking-wide">
+      <span>IP Colegiul „Iulia Hasdeu" din Cahul · Consiliul Elevilor</span>
+      <span class="text-slate-600">Raport Anual 2025–2026</span>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════ -->
+  <script>
+    // ─── CONFIG ────────────────────────────────────────────
+    const QUIZ1_COUNT = 14;   // numărul de imagini din images/quiz1/
+    const QUIZ2_COUNT = 7;   // numărul de imagini din images/quiz2/
+    // ───────────────────────────────────────────────────────
+
+    function buildCarousel(containerId, counterId, folder, count, accentColor) {
+      const container = document.getElementById(containerId);
+      const counterEl = document.getElementById(counterId);
+
+      if (count <= 0) {
+        container.innerHTML = `<p style="color:#94a3b8;text-align:center;padding:48px 0;font-size:14px;">
+          Nicio imagine găsită în <code>${folder}</code>.</p>`;
+        return;
+      }
+
+      let current = 0;
+
+        // Build one div per slide, all stacked, only current visible
+      const slideDivs = Array.from({ length: count }, (_, i) => {
+        const div = document.createElement('div');
+        div.style.cssText = `
+          display: ${i === 0 ? 'block' : 'none'};
+          width: 100%;
+          background: #fff;
+          border-radius: 16px;
+          border: 1px solid #e2ddd5;
+          box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+          overflow: hidden;
+        `;
+
+        const label = document.createElement('div');
+        label.style.cssText = 'padding:14px 20px 8px;';
+        label.innerHTML = `<span style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;color:${accentColor};">Întrebarea ${i + 1}</span>`;
+
+        const imgBox = document.createElement('div');
+        imgBox.style.cssText = 'padding:8px 20px 20px; height:480px; display:flex; align-items:center; justify-content:center;';
+
+        // Canvas rendering — draws image then paints white over PNG border
+        const canvas = document.createElement('canvas');
+        canvas.style.cssText = 'max-width:100%; max-height:100%; width:auto; height:auto; display:block;';
+
+        const img = new Image();
+        img.onload = () => {
+          canvas.width  = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+
+          // Paint white over the outermost pixels to erase the PNG border
+          const b = 4; // pixels to erase on each side
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, b);                        // top
+          ctx.fillRect(0, canvas.height - b, canvas.width, b);        // bottom
+          ctx.fillRect(0, 0, b, canvas.height);                        // left
+          ctx.fillRect(canvas.width - b, 0, b, canvas.height);        // right
+        };
+        img.onerror = () => { div.style.display = 'none'; };
+        img.src = `${folder}/${i}.png`;
+
+        imgBox.appendChild(canvas);
+        div.appendChild(label);
+        div.appendChild(imgBox);
+        return div;
+      });
+
+      // Wrapper div that holds all slides
+      const slideWrapper = document.createElement('div');
+      slideWrapper.style.cssText = 'position:relative; width:100%;';
+      slideDivs.forEach(d => slideWrapper.appendChild(d));
+
+      // Dots
+      const dotsRow = document.createElement('div');
+      dotsRow.style.cssText = 'display:flex; align-items:center; justify-content:center; gap:8px; margin-top:20px;';
+
+      const dotEls = Array.from({ length: count }, (_, i) => {
+        const btn = document.createElement('button');
+        btn.style.cssText = `height:8px; border-radius:9999px; border:none; cursor:pointer; transition:background 0.25s, width 0.25s;
+          width:${i === 0 ? '24px' : '8px'}; background:${i === 0 ? accentColor : '#e2e8f0'};`;
+        btn.setAttribute('aria-label', `Slide ${i + 1}`);
+        btn.addEventListener('click', () => goTo(i));
+        dotsRow.appendChild(btn);
+        return btn;
+      });
+
+      // Nav buttons
+      const prevBtn = document.createElement('button');
+      prevBtn.className = 'nav-btn';
+      prevBtn.style.cssText = `position:absolute; left:-20px; top:50%; transform:translateY(-50%);
+        width:40px; height:40px; border-radius:9999px; background:#fff; border:1px solid #e2ddd5;
+        box-shadow:0 1px 4px rgba(0,0,0,0.08); cursor:pointer; display:flex; align-items:center; justify-content:center; z-index:10;`;
+      prevBtn.innerHTML = `<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>`;
+      prevBtn.addEventListener('click', () => goTo(current - 1));
+
+      const nextBtn = document.createElement('button');
+      nextBtn.className = 'nav-btn';
+      nextBtn.style.cssText = `position:absolute; right:-20px; top:50%; transform:translateY(-50%);
+        width:40px; height:40px; border-radius:9999px; background:#fff; border:1px solid #e2ddd5;
+        box-shadow:0 1px 4px rgba(0,0,0,0.08); cursor:pointer; display:flex; align-items:center; justify-content:center; z-index:10;`;
+      nextBtn.innerHTML = `<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>`;
+      nextBtn.addEventListener('click', () => goTo(current + 1));
+
+      // Outer wrapper with relative positioning for nav buttons
+      const outer = document.createElement('div');
+      outer.style.cssText = 'position:relative;';
+      if (count > 1) outer.appendChild(prevBtn);
+      outer.appendChild(slideWrapper);
+      if (count > 1) outer.appendChild(nextBtn);
+      if (count > 1) outer.appendChild(dotsRow);
+
+      container.appendChild(outer);
+
+      counterEl.textContent = `1 / ${count}`;
+
+      function goTo(idx) {
+        current = (idx + count) % count;
+
+        slideDivs.forEach((d, i) => {
+          d.style.display = i === current ? 'block' : 'none';
+        });
+
+        dotEls.forEach((d, i) => {
+          d.style.width = i === current ? '24px' : '8px';
+          d.style.background = i === current ? accentColor : '#e2e8f0';
+        });
+
+        counterEl.textContent = `${current + 1} / ${count}`;
+      }
+
+      // Touch/swipe
+      let startX = 0;
+      slideWrapper.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+      slideWrapper.addEventListener('touchend', e => {
+        const diff = startX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) goTo(diff > 0 ? current + 1 : current - 1);
+      }, { passive: true });
+
+      // Keyboard
+      container.setAttribute('tabindex', '0');
+      container.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') goTo(current - 1);
+        if (e.key === 'ArrowRight') goTo(current + 1);
+      });
+    }
+
+    // Build both carousels
+    buildCarousel('carousel-q1', 'q1-counter', 'images/quiz1', QUIZ1_COUNT, '#b8912a');
+    buildCarousel('carousel-q2', 'q2-counter', 'images/quiz2', QUIZ2_COUNT, '#475569');
+  </script>
+</body>
+</html>
